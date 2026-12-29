@@ -16,6 +16,6 @@ A small, offline Python app that reaches the same number by different branches o
 
 ## Rules
 
-Follow [CONTRIBUTING.md](CONTRIBUTING.md). Above all: roads never import one another, every claim is labelled honestly, and nothing confidential or private is committed.
+Follow [CONTRIBUTING.md](CONTRIBUTING.md). Above all: roads never import one another, every claim is labelled honestly, and only material meant to be public is committed.
 
 Milestones are in [ROADMAP.md](ROADMAP.md).

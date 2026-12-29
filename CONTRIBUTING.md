@@ -9,5 +9,5 @@
 - The app must run straight from the project folder, without installing anything.
 - Do not copy or translate code from GPL projects such as SageMath or PARI/GP. Work from published maths and cite it in REFERENCES.md.
 - Write for a curious novice, in plain English.
-- Nothing confidential or private is ever committed or pushed.
+- Commit only material that is meant to be public.
 - Run the tests: `python -m unittest discover -s tests`
