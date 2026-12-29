@@ -22,7 +22,14 @@ The demo covers the primes 2, 3, 5, 7 and 13. It checks the agreement for those 
 
 ## Run it
 
-You need Python 3.10 or later. In the project folder:
+You need Python 3.10 or later. First get the code and open its folder:
+
+```
+git clone https://github.com/Seraph2000/thelanglandsmap.git
+cd thelanglandsmap
+```
+
+**The interactive map**
 
 ```
 pip install ".[ui]"
@@ -31,22 +38,58 @@ python -m thelanglandsmap
 
 Click a road or a prime, or use the arrow keys. Page Up and Page Down scroll the explanation. Press `q` to quit.
 
-For plain text, with no extra packages, run `pip install .` and then:
+**Plain text, with nothing to install**
 
 ```
+cd src
 python -m thelanglandsmap --plain --prime 7
 ```
 
-Once installed, everything works offline.
+**The tests**, from the project folder:
 
-## Built with
+```
+pip install -e ".[ui]"
+python -m unittest discover -s tests
+```
 
-Python. The maths uses only the standard library, and the interface uses [Textual](https://textual.textualize.io).
+Installing needs a package index or mirror. After that, everything works offline.
 
-- `src/thelanglandsmap/roads/`: one file per road
-- `src/thelanglandsmap/atlas.py`: the map itself, with the evidence for each road
-- `src/thelanglandsmap/app.py`: the interface
-- `tests/`: run with `python -m unittest discover -s tests`
+## Technical specification
+
+| | |
+|---|---|
+| Language | Python 3.10 or later |
+| Maths | Standard library only, using exact integers and no floating point |
+| Interface | [Textual](https://textual.textualize.io) 1.0 or later, in the terminal. Optional: without it, the app prints plain text |
+| Storage | None. Everything is computed when you ask for it |
+| Network | None at run time |
+| Tests | `unittest`, including automated clicks and key presses |
+
+### How it fits together
+
+```
+roads/geometry.py ─┐
+roads/analysis.py ─┼─> atlas.py ─┬─> app.py       interactive map
+roads/graphs.py   ─┘             └─> __main__.py  command line and plain text
+```
+
+- **Roads** (`src/thelanglandsmap/roads/`) hold the maths. Each has a function `travel(p)` that returns the value and the steps of the working. Roads never import one another.
+- **The atlas** (`atlas.py`) lists the roads, with the view from each and the evidence for it.
+- **The interface** (`app.py`) displays the atlas and contains no maths.
+
+### How each road works
+
+| Road | Method |
+|---|---|
+| Geometry | Tries every pair $(x, y)$ modulo $p$, adds the point at infinity, and takes $a_p = p + 1 - \#E(\mathbb{F}_p)$ |
+| Analysis | Multiplies out $q\prod_{n \ge 1}(1-q^n)^2(1-q^{11n})^2$ as far as $q^p$ and reads the last coefficient |
+| Graph theory | Builds the $p$-isogeny network of the two supersingular curves modulo 11, from the modular polynomial $\Phi_p$. The $2 \times 2$ matrix of edge counts has eigenvalues $p + 1$ and $a_p$ |
+
+### Limits
+
+- One curve and its modular form, both of level 11.
+- Five primes: 2, 3, 5, 7 and 13. The prime 11 is left out because the curve behaves differently there.
+- The methods are chosen for clarity, not speed. The graph road slows down quickly as $p$ grows.
 
 ## What's next
 
