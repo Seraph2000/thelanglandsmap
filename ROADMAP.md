@@ -22,13 +22,18 @@ The interface moves from the terminal to a local web page, served by Python's bu
 
 **Done when** every road has a picture that changes with the prime, and the page works with no internet connection and no packages installed. The plain-text version still works.
 
-## Milestone 2: the map as home screen
+## Milestone 2: the map as home screen, with a route finder
 
+You set the rules, and the app works out the routes. Each method states what it needs, what it produces, what it costs and which theorem justifies it. Given a question, such as "find a_7 for this curve", the app searches those rules for every chain of steps that reaches the answer.
+
+- [ ] Describe objects and methods as rules the app can search
+- [ ] Find every valid route to an answer, run each one and check that they agree
+- [ ] Say why a method cannot be used, for example when a level has no eta product
 - [ ] Places and roads drawn as a map you can move around
 - [ ] Explored places glow and unexplored ones are dimmed
 - [ ] Each road shows its evidence: computed here, checked here, proved elsewhere or conjectured
 
-**Done when** you can start at the map, visit any road and return, using only the keyboard or only the mouse.
+**Done when** the three existing roads are found by the search instead of being listed by hand, adding a rule opens new routes without changing the search, and you can explore the map using only the keyboard or only the mouse.
 
 ## Milestone 3: lessons 1 and 2
 
