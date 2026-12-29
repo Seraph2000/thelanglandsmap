@@ -93,7 +93,7 @@ roads/graphs.py   ─┘             └─> __main__.py  command line and plain
 
 ## What's next
 
-See [ROADMAP.md](ROADMAP.md).
+Next is a browser version of the map, still fully offline, with a picture for each road. After that come lessons and more roads. See [ROADMAP.md](ROADMAP.md) for all ten milestones.
 
 ## Licence
 

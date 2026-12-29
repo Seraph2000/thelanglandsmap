@@ -10,13 +10,17 @@ Each milestone is planned at 4 to 6 hours and ends with something that works. Mi
 - [x] A small interactive map, with a plain-text fallback
 - [x] Tests against published values
 
-## Milestone 1: pictures for the three roads
+## Milestone 1: browser map, with pictures for the three roads
 
+The interface moves from the terminal to a local web page, served by Python's built-in web server and opened in your own browser. It stays fully offline. The maths does not change.
+
+- [ ] A local page, started with the same command, that replaces the terminal interface
+- [ ] Automated browser tests
 - [ ] Geometry: a grid with the curve's points lit up
 - [ ] Analysis: coefficients as coloured bars, above and below zero
 - [ ] Graph theory: the two stations drawn with their connecting edges
 
-**Done when** every road has a picture that changes with the prime and is readable in an 80 × 24 terminal.
+**Done when** every road has a picture that changes with the prime, and the page works with no internet connection and no packages installed. The plain-text version still works.
 
 ## Milestone 2: the map as home screen
 
