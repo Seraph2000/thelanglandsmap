@@ -4,6 +4,7 @@ from functools import lru_cache
 
 from rich.text import Text
 from textual.app import App, ComposeResult
+from textual.binding import Binding
 from textual.containers import Center, Horizontal, VerticalScroll
 from textual.events import Resize
 from textual.widgets import Button, Digits, Footer, Static
@@ -75,12 +76,15 @@ class LanglandsMap(App):
     .compact .prime { height: 1; border: none; }
     .compact #detail { margin-top: 0; }
     """
+    # Priority, because the screen would otherwise use the arrows for scrolling.
     BINDINGS = [
-        ("left", "road(-1)", "Previous road"),
-        ("right", "road(1)", "Next road"),
-        ("up", "prime(1)", "Bigger prime"),
-        ("down", "prime(-1)", "Smaller prime"),
-        ("q", "quit", "Quit"),
+        Binding("left", "road(-1)", "Road", priority=True),
+        Binding("right", "road(1)", "Road", priority=True),
+        Binding("down", "prime(-1)", "Prime", priority=True),
+        Binding("up", "prime(1)", "Prime", priority=True),
+        Binding("pagedown", "read(1)", "Read on", priority=True),
+        Binding("pageup", "read(-1)", "Back", priority=True),
+        Binding("q", "quit", "Quit"),
     ]
 
     def __init__(self, prime: int = 7) -> None:
@@ -163,3 +167,10 @@ class LanglandsMap(App):
         i = PRIMES.index(self.prime) + step
         self.prime = PRIMES[max(0, min(i, len(PRIMES) - 1))]
         self.refresh_map()
+
+    def action_read(self, step: int) -> None:
+        panel = self.query_one("#detail")
+        if step > 0:
+            panel.scroll_page_down()
+        else:
+            panel.scroll_page_up()

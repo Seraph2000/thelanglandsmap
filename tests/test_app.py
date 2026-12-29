@@ -30,3 +30,14 @@ class AppTests(unittest.IsolatedAsyncioTestCase):
             detail = app.query_one("#detail").region
             self.assertGreaterEqual(detail.height, 6)
             self.assertLessEqual(detail.bottom, 24)
+
+    async def test_keys_work_while_the_explanation_has_focus(self):
+        app = LanglandsMap()
+        async with app.run_test(size=(80, 24)) as pilot:
+            detail = app.query_one("#detail")
+            detail.focus()
+            await pilot.press("pagedown")
+            await pilot.pause(0.5)
+            self.assertGreater(detail.scroll_y, 0)
+            await pilot.press("up", "right")
+            self.assertEqual((app.prime, app.chosen_road), (13, 1))

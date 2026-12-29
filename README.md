@@ -29,7 +29,7 @@ pip install ".[ui]"
 python -m thelanglandsmap
 ```
 
-Click a road or a prime, or use the arrow keys. Press `q` to quit.
+Click a road or a prime, or use the arrow keys. Page Up and Page Down scroll the explanation. Press `q` to quit.
 
 For plain text, with no extra packages, run `pip install .` and then:
 
