@@ -7,7 +7,6 @@
 - Everything runs offline. For the browser interface, that means no web fonts, CDN scripts or outside images.
 - Draw with SVG and simple 2D animation. Nothing may need a GPU or sound.
 - The app must run straight from the project folder, without installing anything.
-- Write all code from the published maths, never by adapting GPL projects such as SageMath or PARI/GP and cite the source in REFERENCES.md.
 - Write for a curious novice, in plain English.
 - Commit only material that is meant to be public.
 - Run the tests: `python -m unittest discover -s tests`
