@@ -1,23 +1,93 @@
 # Roadmap
 
+The goal is a polished map of one well-chosen region of the Langlands program, with lessons that start from the ground up. It is not a map of the whole program.
+
+Each milestone is planned at 4 to 6 hours and ends with something that works. Milestones 1 to 5 make up the first full version (the MVP).
+
 ## Milestone 0: one number, three roads (done)
-- Geometry, analysis and graph theory each compute a_p at level 11
-- A small interactive map, with a plain-text fallback
 
-## Milestone 1: firm ground
-- A checkable certificate that the curve and the form match at every prime, using the Sturm bound
-- More curves, and more primes per curve
-- First lessons: clock arithmetic, squares mod p, counting points
+- [x] Geometry, analysis and graph theory each compute a_p at level 11
+- [x] A small interactive map, with a plain-text fallback
+- [x] Tests against published values
 
-## Milestone 2: the topology road
-- Modular symbols, reaching levels that eta products cannot. The hardest part of the project
+## Milestone 1: pictures for the three roads
 
-## Milestone 3: a wider map
-- The algebra road (quaternions), quadratic reciprocity, and weight-1 forms
-- Sato–Tate patterns, and symmetric squares as a first taste of functoriality
+- [ ] Geometry: a grid with the curve's points lit up
+- [ ] Analysis: coefficients as coloured bars, above and below zero
+- [ ] Graph theory: the two stations drawn with their connecting edges
 
-## Milestone 4: discovery
-- Find matches automatically, and show gaps in the map as open questions
+**Done when** every road has a picture that changes with the prime and is readable in an 80 × 24 terminal.
+
+## Milestone 2: the map as home screen
+
+- [ ] Places and roads drawn as a map you can move around
+- [ ] Explored places glow and unexplored ones are dimmed
+- [ ] Each road shows its evidence: computed here, checked here, proved elsewhere or conjectured
+
+**Done when** you can start at the map, visit any road and return, using only the keyboard or only the mouse.
+
+## Milestone 3: lessons 1 and 2
+
+- [ ] Clock arithmetic, with a clock to play with
+- [ ] Squares mod p, and the pattern behind them
+- [ ] A full proof of quadratic reciprocity, in plain English
+
+**Done when** someone with school algebra can work through both lessons without outside help.
+
+## Milestone 4: lesson 3 and more curves
+
+- [ ] Lesson: counting points, and where a_p comes from
+- [ ] The other levels whose weight-2 newform is an eta quotient
+- [ ] More primes for each curve
+
+**Done when** the geometry and analysis roads agree in tests at every level included.
+
+## Milestone 5: the certificate
+
+- [ ] Compute the Sturm bound for each level
+- [ ] Check the coefficients up to that bound
+- [ ] Explain which theorems the conclusion relies on, with references
+
+**Done when** the app can show why a curve and its form match at every prime, not only at the ones tested.
+
+## Milestone 6: modular symbols, part 1
+
+- [ ] Build the space of modular symbols for a given level
+- [ ] Check its size against the known formula
+
+**Done when** the size is right for a range of levels, including 11. This milestone and the next are the hardest and the most likely to overrun. Milestones 8 to 10 do not depend on them.
+
+## Milestone 7: modular symbols, part 2
+
+- [ ] Compute a_p from modular symbols
+- [ ] Open the topology road on the map
+
+**Done when** the road agrees with point counting at level 11 and at level 37, which eta products cannot reach.
+
+## Milestone 8: the algebra road
+
+- [ ] Compute a_p at level 11 using quaternions
+- [ ] Add the road to the map, with its picture and evidence
+
+**Done when** it agrees with every other road at level 11.
+
+## Milestone 9: patterns
+
+- [ ] Sato–Tate charts: how the numbers spread out over many primes
+- [ ] Quadratic reciprocity again, as the simplest Langlands connection
+
+**Done when** the charts show the difference between ordinary curves and those with extra symmetry (complex multiplication).
+
+## Milestone 10: finish
+
+- [ ] The mystery number game: work out which object a few numbers came from
+- [ ] A final lesson: the wider Langlands program, and what is still unknown
+- [ ] Polish, a full read-through and a release
+
+**Done when** a newcomer can install it, take the lessons and play the game from the README alone.
 
 ## Someday
+
+- Weight-1 forms, and symmetric squares as a first taste of functoriality
+- Gaps in the map, shown as open questions
 - Regions beyond the Langlands program
